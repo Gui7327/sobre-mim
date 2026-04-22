@@ -1,0 +1,207 @@
+/* ============================================
+   CONFIGURAÇÕES FÁCEIS DE ALTERAR
+   Mude os valores abaixo para personalizar!
+============================================ */
+:root {
+  /* --- CORES --- */
+  --bg:        #f5f4f0;       /* fundo da página */
+  --text:      #111110;       /* cor do texto principal */
+  --muted:     #888880;       /* texto secundário */
+  --accent:    #2a5cff;       /* cor de destaque (links, borda) */
+  --card-bg:   #ffffff;       /* fundo dos cards */
+  --border:    #e0dfd8;       /* cor das bordas */
+
+  /* --- TIPOGRAFIA --- */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Mono', monospace;
+
+  /* --- ESPAÇAMENTO --- */
+  --max-width: 680px;
+}
+
+/* ============================================
+   RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  padding: 60px 24px 100px;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ============================================
+   HEADER / HERO
+============================================ */
+.hero {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+  animation: fadeUp .6s ease both;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero .bio {
+  color: var(--muted);
+  max-width: 480px;
+  font-size: 13px;
+}
+
+/* ============================================
+   SEÇÕES
+============================================ */
+section {
+  margin-bottom: 48px;
+  animation: fadeUp .6s ease both;
+}
+section:nth-child(2) { animation-delay: .08s; }
+section:nth-child(3) { animation-delay: .16s; }
+section:nth-child(4) { animation-delay: .24s; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* ============================================
+   CARDS DE HABILIDADES
+============================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.skill-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--text);
+  transition: border-color .2s, transform .2s;
+}
+.skill-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.skill-card .skill-icon { font-size: 18px; margin-bottom: 6px; }
+
+/* ============================================
+   INFO RÁPIDA (cidade, etc.)
+============================================ */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.info-item .icon { font-size: 15px; }
+
+/* ============================================
+   LINKS SOCIAIS
+============================================ */
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  transition: border-color .2s, transform .2s;
+  text-decoration: none;
+  color: var(--text);
+}
+.link-row:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+  text-decoration: none;
+}
+.link-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.link-row-icon { font-size: 18px; }
+.link-arrow { color: var(--muted); font-size: 16px; }
+
+/* ============================================
+   RODAPÉ
+============================================ */
+footer {
+  max-width: var(--max-width);
+  margin: 60px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .06em;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ============================================
+   ANIMAÇÃO
+============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
